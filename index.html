@@ -9,7 +9,8 @@
     <meta property="og:title" content="@animagoeslife — Link Profile" />
     <meta property="og:description" content="Video pendek tentang kota-kota di Indonesia." />
     <meta property="og:type" content="profile" />
-    <link rel="icon" href="data:," />
+    <meta property="og:locale" content="id_ID" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050d24'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23f2c14e'/%3E%3C/svg%3E" />
     <title>@animagoeslife — Link Profile</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1188,6 +1189,87 @@
       }
       .to-top:hover, .to-top:active { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
 
+      /* ---------- Produk (rak chip, gaya lembar peta) ---------- */
+      .produk-intro {
+        margin: 0 0 20px;
+        max-width: 460px;
+        font-size: .94rem;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .grup { margin-bottom: 18px; }
+      .grup h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 8px;
+        font-family: var(--mono);
+        font-size: .64rem;
+        font-weight: 500;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+        color: var(--faint);
+      }
+      .grup h3::before {
+        content: "";
+        width: 10px;
+        height: 1px;
+        background: var(--gold);
+      }
+      /* Ruang ekstra atas-bawah supaya outline fokus tidak terpotong */
+      .chips-rail { overflow: hidden; padding: 6px 0; margin: -6px 0; }
+      .chips { display: flex; flex-wrap: wrap; row-gap: 8px; }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        margin-right: 8px;
+        padding: 8px 13px;
+        border: 1px solid var(--line-strong);
+        background: var(--navy-2);
+        font-size: .86rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+      }
+      .chip:hover, .chip:active, .chip:focus-visible {
+        border-color: var(--gold);
+        color: var(--gold);
+        background: rgba(242, 193, 78, .08);
+      }
+      .chip img { display: block; width: 16px; height: 16px; flex: none; }
+      .chip-ico {
+        display: inline-grid;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+        flex: none;
+        border: 1px solid rgba(242, 193, 78, .55);
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: .6rem;
+        font-weight: 500;
+        line-height: 1;
+      }
+      /* Baris bergulir hanya jika isinya lebih lebar dari layar (diatur JS) */
+      .grup.is-looping .chips-rail {
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      }
+      .grup.is-looping .chips {
+        flex-wrap: nowrap;
+        width: max-content;
+        animation: chip-scroll 30s linear infinite;
+        will-change: transform;
+      }
+      .grup.is-looping.rev .chips { animation-direction: reverse; }
+      .chips-rail:hover .chips,
+      .chips-rail:focus-within .chips { animation-play-state: paused; }
+      @keyframes chip-scroll { to { transform: translateX(-50%); } }
+      .produk-order { margin-top: 24px; }
+      .produk-order .no { font-weight: 500; letter-spacing: .04em; }
+
       /* Notifikasi toast cetak peta */
       .toast {
         position: fixed;
@@ -1335,27 +1417,18 @@
         .route-svg .pin { opacity: 1; }
         .section-head h2::before, .section-head .rule, .biz::before { transform: scale(1) !important; }
       }
-    
-      .produk { margin: 0 0 28px; }
-      .produk .grup { margin-bottom: 14px; }
-      .produk .grup h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .65; margin: 0 0 8px; font-weight: 600; }
-      .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-      .chip { display: inline-block; padding: 9px 14px; border: 1px solid rgba(212,175,55,.45); border-radius: 999px; font-size: 14px; color: inherit; text-decoration: none; min-height: 40px; }
-      .chip:active { background: rgba(212,175,55,.18); }
-    
-      .chip { display: inline-flex; align-items: center; gap: 8px; }
-      .chip img { width: 18px; height: 18px; flex: none; }
-      .chip-ico { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(212,175,55,.25); color: #e8c766; font-size: 11px; font-weight: 700; flex: none; }
-      .produk .grup { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-      .produk .chips { flex-wrap: nowrap; width: max-content; animation: chipScroll 28s linear infinite; }
-      .produk .grup:nth-child(even) .chips { animation-direction: reverse; }
-      .produk .grup:hover .chips, .produk .grup:active .chips { animation-play-state: paused; }
-      @keyframes chipScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-      @media (prefers-reduced-motion: reduce) { .produk .chips { animation: none; flex-wrap: wrap; width: auto; } }
     </style>
     <script>
       if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("js-anim");
+      }
+      /* Ikon produk gagal dimuat -> ganti badge huruf awal */
+      function chipIco(img) {
+        var s = document.createElement("span");
+        s.className = "chip-ico";
+        s.setAttribute("aria-hidden", "true");
+        s.textContent = (img.parentNode.textContent || "").trim().charAt(0) || "•";
+        img.parentNode.replaceChild(s, img);
       }
     </script>
     <noscript><style>.reveal { opacity: 1; transform: none; } .wordmark .row > span { transform: none; animation: none; } .section-head .rule, .section-head h2::before, .biz::before { transform: none; }</style></noscript>
@@ -1560,92 +1633,95 @@
         <span class="coord">KYSeller</span>
       </div>
       <section class="produk reveal" aria-label="Daftar produk KYSeller">
-        <div class="grup"><h3>AI &amp; Tools</h3><div class="chips">
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/openai" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">ChatGPT</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/anthropic" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Claude</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/googlegemini" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Gemini</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">G</span>Grok + Cursor</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/openai" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Codex</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">L</span>Lovable</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/elevenlabs" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">ElevenLabs</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">K</span>Kling</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/leonardo" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Leonardo</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">M</span>Muse AI</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/openai" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">ChatGPT</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/anthropic" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Claude</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/googlegemini" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Gemini</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">G</span>Grok + Cursor</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/openai" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Codex</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">L</span>Lovable</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/elevenlabs" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">ElevenLabs</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">K</span>Kling</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/leonardo" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Leonardo</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">M</span>Muse AI</a></div></div>
-        <div class="grup"><h3>Streaming</h3><div class="chips">
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/netflix" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Netflix</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/disneyplus" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Disney+</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/hbomax" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">HBO Max</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/amazonprime" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Amazon Prime</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">V</span>Vidio</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">V</span>Viu</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">I</span>IQIYI</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">Y</span>Youku</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">L</span>Loklok</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">B</span>Bstation</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/netflix" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Netflix</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/disneyplus" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Disney+</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/hbomax" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">HBO Max</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/amazonprime" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Amazon Prime</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">V</span>Vidio</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">V</span>Viu</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">I</span>IQIYI</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">Y</span>Youku</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">L</span>Loklok</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">B</span>Bstation</a></div></div>
-        <div class="grup"><h3>Musik</h3><div class="chips">
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/spotify" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Spotify</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/applemusic" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Apple Music</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/spotify" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Spotify</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/applemusic" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Apple Music</a></div></div>
-        <div class="grup"><h3>Desain &amp; Edit</h3><div class="chips">
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/canva" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Canva</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/capcut" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">CapCut</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/alightmotion" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Alight Motion</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/adobe" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Adobe Express</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/figma" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Figma</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/framer" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Framer</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">P</span>Picsart</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">M</span>Meitu</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/canva" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Canva</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/capcut" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">CapCut</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/alightmotion" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Alight Motion</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/adobe" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Adobe Express</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/figma" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Figma</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/framer" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Framer</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">P</span>Picsart</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">M</span>Meitu</a></div></div>
-        <div class="grup"><h3>Belajar &amp; Kerja</h3><div class="chips">
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/coursera" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Coursera</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">e</span>edX</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/scribd" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Scribd</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/notion" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Notion</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/linkedin" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">LinkedIn</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">M</span>MS Office</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">i</span>iLovePDF</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/zoom" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Zoom</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/gmail" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Gmail</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/protonvpn" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">VPN</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/coursera" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Coursera</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">e</span>edX</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/scribd" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Scribd</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/notion" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Notion</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/linkedin" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">LinkedIn</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">M</span>MS Office</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico">i</span>iLovePDF</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/zoom" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Zoom</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/gmail" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">Gmail</a>
-          <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/protonvpn" alt="" width="18" height="18" loading="lazy" onerror="this.remove()">VPN</a></div></div>
+        <p class="produk-intro">Semua video di sini dibuat dengan AI. Mau bikin juga? Muse dan AI premium lainnya tersedia dengan harga terjangkau.</p>
+        <div class="grup">
+          <h3>AI &amp; Tools</h3>
+          <div class="chips-rail">
+            <div class="chips">
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/openai/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">ChatGPT</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/anthropic/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Claude</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/googlegemini/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Gemini</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">G</span>Grok + Cursor</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/openai/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Codex</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">L</span>Lovable</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/elevenlabs/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">ElevenLabs</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">K</span>Kling</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/leonardo/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Leonardo</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">M</span>Muse AI</a>
+            </div>
+          </div>
+        </div>
+        <div class="grup">
+          <h3>Streaming</h3>
+          <div class="chips-rail">
+            <div class="chips">
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/netflix/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Netflix</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/disneyplus/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Disney+</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/hbomax/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">HBO Max</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/amazonprime/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Amazon Prime</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">V</span>Vidio</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">V</span>Viu</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">i</span>iQIYI</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">Y</span>Youku</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">L</span>Loklok</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">B</span>Bstation</a>
+            </div>
+          </div>
+        </div>
+        <div class="grup">
+          <h3>Musik</h3>
+          <div class="chips-rail">
+            <div class="chips">
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/spotify/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Spotify</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/applemusic/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Apple Music</a>
+            </div>
+          </div>
+        </div>
+        <div class="grup">
+          <h3>Desain &amp; Edit</h3>
+          <div class="chips-rail">
+            <div class="chips">
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/canva/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Canva</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/capcut/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">CapCut</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/alightmotion/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Alight Motion</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/adobe/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Adobe Express</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/figma/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Figma</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/framer/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Framer</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">P</span>Picsart</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">M</span>Meitu</a>
+            </div>
+          </div>
+        </div>
+        <div class="grup">
+          <h3>Belajar &amp; Kerja</h3>
+          <div class="chips-rail">
+            <div class="chips">
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/coursera/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Coursera</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">e</span>edX</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/scribd/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Scribd</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/notion/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Notion</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/linkedin/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">LinkedIn</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">M</span>MS Office</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><span class="chip-ico" aria-hidden="true">i</span>iLovePDF</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/zoom/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Zoom</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/gmail/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">Gmail</a>
+              <a class="chip" href="https://t.me/KYSellerbot" target="_blank" rel="noopener"><img src="https://cdn.simpleicons.org/protonvpn/f2c14e" alt="" width="16" height="16" loading="lazy" decoding="async" onerror="chipIco(this)">VPN</a>
+            </div>
+          </div>
+        </div>
+        <div class="index produk-order">
+          <a class="index-row" href="https://t.me/KYSellerbot" target="_blank" rel="noopener">
+            <span class="no">TG</span>
+            <span class="name">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L7.67 12.7 2.86 11.2c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.02 2Z"/></svg>
+              Telegram
+            </span>
+            <span class="desc"><span class="at">@KYSellerbot</span> — Order semua produk di atas langsung lewat bot Telegram.</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
       </section>
+
       <!-- Media sosial -->
       <div class="section-head reveal">
         <h2>Media sosial</h2>
@@ -1654,18 +1730,8 @@
       </div>
 
       <nav class="index" aria-label="Akun media sosial @animagoeslife">
-
-        <a class="index-row reveal d0" href="https://t.me/KYSellerbot" target="_blank" rel="noopener">
-          <span class="no">01</span>
-          <span class="name">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.4 18.8 19c-.23 1.03-.85 1.28-1.72.8l-4.76-3.51-2.3 2.21c-.25.26-.47.47-.96.47l.35-4.96 9.03-8.16c.39-.35-.09-.54-.61-.2L7.67 12.7 2.86 11.2c-1.05-.33-1.07-1.05.22-1.55l18.8-7.25c.87-.32 1.63.2 1.02 2Z"/></svg>
-            Telegram
-          </span>
-          <span class="desc"><span class="at">@KYSellerbot</span> — Semua video di sini dibuat pakai AI. Kalau lo mau bikin juga, Muse dan AI premium lainnya ready di sini dengan harga terjangkau.</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
         <a class="index-row reveal d1" href="https://www.instagram.com/animagoeslife" target="_blank" rel="noopener">
-          <span class="no">02</span>
+          <span class="no">01</span>
           <span class="name">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 3.25.15 4.73 1.69 4.88 4.88.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.19-1.63 4.73-4.88 4.88-1.3.06-1.7.07-4.9.07s-3.6-.01-4.85-.07c-3.25-.15-4.73-1.69-4.88-4.88C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.96 3.9 2.42 7.15 2.27 8.4 2.21 8.8 2.2 12 2.2Zm0 3.7a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2Zm0 10.06a3.96 3.96 0 1 1 0-7.92 3.96 3.96 0 0 1 0 7.92Zm6.35-11.73a1.43 1.43 0 1 0 0 2.86 1.43 1.43 0 0 0 0-2.86Z"/></svg>
             Instagram
@@ -1673,9 +1739,8 @@
           <span class="desc"><span class="at">@animagoeslife</span> — Video terbaru diunggah di sini.</span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
-
         <a class="index-row reveal d2" href="https://www.tiktok.com/@anmgslf" target="_blank" rel="noopener">
-          <span class="no">03</span>
+          <span class="no">02</span>
           <span class="name">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-2.31-2.84v-3.5a6.37 6.37 0 1 0 5.76 6.33V8.75a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.18Z"/></svg>
             TikTok
@@ -1683,9 +1748,8 @@
           <span class="desc"><span class="at">@anmgslf</span> — Video yang sama juga tersedia di TikTok.</span>
           <span class="arrow" aria-hidden="true">↗</span>
         </a>
-
         <a class="index-row reveal d3" href="https://www.youtube.com/@animagoeslife" target="_blank" rel="noopener">
-          <span class="no">04</span>
+          <span class="no">03</span>
           <span class="name">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81ZM9.55 15.57V8.43L15.82 12l-6.27 3.57Z"/></svg>
             YouTube
@@ -1895,10 +1959,50 @@
           track.innerHTML = half + half;
         }
         buildMarquee();
+        /* Rak produk: baris chip bergulir hanya jika isinya lebih lebar dari layar.
+           Salinan untuk loop disembunyikan dari pembaca layar & navigasi Tab. */
+        var rails = [];
+        document.querySelectorAll(".produk .grup").forEach(function (grup) {
+          var rail = grup.querySelector(".chips-rail");
+          var chipTrack = grup.querySelector(".chips");
+          if (rail && chipTrack) {
+            rails.push({ grup: grup, rail: rail, track: chipTrack, items: Array.prototype.slice.call(chipTrack.children) });
+          }
+        });
+        function layoutRails() {
+          var loopIndex = 0;
+          rails.forEach(function (r) {
+            var setW = 0;
+            r.items.forEach(function (c) { setW += c.offsetWidth + 8; });
+            var needLoop = !reduced && setW > r.rail.clientWidth + 1;
+            var looping = r.grup.classList.contains("is-looping");
+            if (needLoop && !looping) {
+              r.items.forEach(function (c) {
+                var k = c.cloneNode(true);
+                k.classList.add("is-clone");
+                k.setAttribute("aria-hidden", "true");
+                k.setAttribute("tabindex", "-1");
+                r.track.appendChild(k);
+              });
+              r.grup.classList.add("is-looping");
+            } else if (!needLoop && looping) {
+              r.track.querySelectorAll(".is-clone").forEach(function (k) { r.track.removeChild(k); });
+              r.grup.classList.remove("is-looping");
+            }
+            if (needLoop) {
+              r.track.style.animationDuration = Math.max(18, setW / 34).toFixed(1) + "s";
+              r.grup.classList.toggle("rev", loopIndex % 2 === 1);
+              loopIndex++;
+            }
+          });
+        }
+        layoutRails();
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutRails);
+
         var resizeTimer = null;
         window.addEventListener("resize", function () {
           clearTimeout(resizeTimer);
-          resizeTimer = setTimeout(buildMarquee, 150);
+          resizeTimer = setTimeout(function () { buildMarquee(); layoutRails(); }, 150);
         }, { passive: true });
         if (marqueeEl && !reduced) {
           marqueeEl.addEventListener("pointerdown", function () { marqueeEl.classList.add("is-held"); }, { passive: true });
@@ -2023,6 +2127,8 @@
           if (heroFigure) pauseIO.observe(heroFigure);
           if (marqueeEl) pauseIO.observe(marqueeEl);
           if (featuredEl) pauseIO.observe(featuredEl);
+          var produkEl = document.querySelector(".produk");
+          if (produkEl) pauseIO.observe(produkEl);
         }
         document.addEventListener("visibilitychange", function () {
           document.body.classList.toggle("doc-hidden", document.hidden);
